@@ -223,7 +223,8 @@ class Message
 
         if (0 === stripos($method, 'set')) {
             $name = new UnicodeString(substr($method, 3))->camel()->toString();
-            if ($this->__isset($name)) {
+            // array_key_exists, not isset: a null attribute (e.g. msglist) must stay settable
+            if (array_key_exists($name, $this->attributes)) {
                 $this->__set($name, array_pop($arguments));
 
                 return $this;
