@@ -7,6 +7,10 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 ## [UNRELEASED]
 
 
+## [9.0.1] - 2026-12-15
+### Fixed
+- `Message::setSequenceId()` threw `MethodNotFoundException: Method Message::setMsglist() is not supported` in UID mode, so `Query::getMessageByUid()` failed for every message. `Message::__call()` checked setters with `isset()`, which is `false` for `null` attributes such as `msglist`; it uses `array_key_exists()` again (as up to 7.0.0)
+
 ## [9.0.0] - 2026-11-25
 ### Fixed
 - `Attribute::__toString()` no longer throws for `DateTimeImmutable` values (regression of the Carbon removal; parsing any header with a `Date` failed)
